@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteTime - Luxury Watch Store</title>
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+header{display:flex;justify-content:space-between;padding:15px 30px;background:black;}
+.logo{color:gold;font-size:22px;font-weight:bold;}
+.cart{cursor:pointer;}
+.hero{text-align:center;padding:80px 20px;background:linear-gradient(to right,#000,#222);}
+.hero h1{color:gold;font-size:40px;}
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:40px 20px;}
+.card{background:#1c1c1c;padding:15px;border-radius:10px;width:250px;text-align:center;}
+.card img{width:100%;border-radius:10px;}
+.card h3{color:gold;}
+button{padding:10px 15px;background:gold;border:none;cursor:pointer;font-weight:bold;margin-top:10px;}
+.cart-box{position:fixed;right:0;top:0;width:300px;height:100%;background:#222;padding:20px;overflow-y:auto;display:none;}
+.total{margin-top:20px;font-weight:bold;}
+.checkout{width:100%;margin-top:15px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">EliteTime</div>
+<div class="cart" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</div>
+</header>
+
+<section class="hero">
+<h1>Luxury Branded Watches</h1>
+<p>Premium Collection for Elite Style</p>
+</section>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>Rolex Classic</h3>
+<p>₹250000</p>
+<button onclick="addToCart('Rolex Classic',250000)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d">
+<h3>Omega Prestige</h3>
+<p>₹180000</p>
+<button onclick="addToCart('Omega Prestige',180000)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<h3>Tag Heuer Pro</h3>
+<p>₹120000</p>
+<button onclick="addToCart('Tag Heuer Pro',120000)">Add to Cart</button>
+</div>
+
+</section>
+
+<div class="cart-box" id="cartBox">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<button class="checkout" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+let cart=[];let total=0;
+
+function addToCart(name,price){
+cart.push({name,price});
+total+=price;
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("cart-count").innerText=cart.length;
+document.getElementById("total").innerText=total;
+let cartItems=document.getElementById("cart-items");
+cartItems.innerHTML="";
+cart.forEach((item,index)=>{
+cartItems.innerHTML+=`<div>${item.name} - ₹${item.price}
+<button onclick="removeItem(${index})">X</button></div>`;
+});
+}
+
+function removeItem(index){
+total-=cart[index].price;
+cart.splice(index,1);
+updateCart();
+}
+
+function toggleCart(){
+let box=document.getElementById("cartBox");
+box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function checkout(){
+alert("Thank you for your purchase! (Demo Website)");
+}
+</script>
+
+</body>
+</html>
